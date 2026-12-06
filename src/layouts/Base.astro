@@ -86,6 +86,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://www.sach
           <a href="/">Accueil</a>
           <a href="/musique">Musique</a>
           <a href="/live">Live</a>
+          <a href="/laboratoire">Laboratoire</a>
           <a href="/projets">Projets</a>
           <a href="/booking" class="nav-cta">Booking</a>
           <a href="/bio">Bio</a>
@@ -128,7 +129,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://www.sach
           <a href="mailto:sacha.terrat@gmail.com">sacha.terrat@gmail.com</a>
           <a href="tel:+33617277177">+33 6 17 27 71 77</a>
           <a href="/booking">Press kit / Booking</a>
-          <a href="/laboratoire">Art &amp; Sciences</a>
+          <a href="/laboratoire">Laboratoire</a>
         </div>
       </div>
       <!-- LOGOS PARTENAIRES -->
@@ -213,6 +214,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://www.sach
       .main-nav {
         display: flex;
         gap: 2rem;
+      }
+
+      @media (max-width: 1100px) {
+        .main-nav { gap: 1.2rem; }
+        .main-nav a { letter-spacing: 0.12em; }
       }
 
       .main-nav a {
@@ -412,7 +418,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://www.sach
         opacity: 0.7;
       }
 
-      @media (max-width: 768px) {
+      @media (max-width: 900px) {
         .menu-toggle {
           display: flex;
         }

@@ -1,5 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+import LabLoop from '../components/LabLoop.astro';
+
+// Bandeau « Derrière le son » : renseigner `video` quand les captations seront prêtes
+const behind = [
+  { id: 'surface', title: 'Le système live', text: 'Max/MSP orchestre son, vidéo et lumière', video: null, label: 'Le patch Max/MSP en plein concert' },
+  { id: 'berl-interfaces', title: 'Berl’Interfaces', text: 'Un contrôleur custom pour le geste', video: null, image: '/images/lab/berl-interfaces.jpg', label: 'Berl’Interfaces en main' },
+  { id: 'visuels', title: 'Visuels réactifs', text: 'Des images qui écoutent la musique', video: null, image: '/images/lab/visuels-reactifs.jpg', label: 'Visuels réactifs en concert' },
+];
 ---
 
 <Base
@@ -64,6 +72,28 @@ import Base from '../layouts/Base.astro';
         </div>
         <figcaption>Photo : Renata Sanz Fuganti</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <!-- DERRIÈRE LE SON → Laboratoire -->
+  <section class="section behind">
+    <div class="container">
+      <div class="section-head behind-head reveal">
+        <div>
+          <span class="eyebrow">Derrière le son</span>
+          <h2>Une lutherie océanique</h2>
+        </div>
+        <a href="/laboratoire" class="btn">Entrer au Laboratoire</a>
+      </div>
+      <div class="behind-grid">
+        {behind.map((b) => (
+          <a href={`/laboratoire#${b.id}`} class="behind-card reveal">
+            <LabLoop src={b.video} image={b.image} label={b.label} ratio="4 / 3" />
+            <h3>{b.title}</h3>
+            <p>{b.text}</p>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -297,6 +327,41 @@ import Base from '../layouts/Base.astro';
     color: var(--color-veil);
     text-align: right;
   }
+
+  /* DERRIÈRE LE SON */
+  .behind-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+  }
+
+  .behind-head h2 { margin-bottom: 0; }
+
+  .behind-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-md);
+  }
+
+  .behind-card {
+    display: block;
+    color: inherit;
+  }
+
+  .behind-card h3 {
+    margin: 1rem 0 0.3rem;
+    color: var(--color-pearl);
+    font-size: 1.05rem;
+  }
+
+  .behind-card p {
+    font-size: 0.9rem;
+    margin: 0;
+  }
+
+  .behind-card:hover h3 { color: var(--color-coral); }
 
   /* RELEASES */
   .section-head {
