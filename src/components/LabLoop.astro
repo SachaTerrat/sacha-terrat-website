@@ -1,0 +1,129 @@
+---
+// Boucle vidéo muette (10–20 s) pour le Laboratoire.
+// Tant qu'aucune captation n'est fournie (src absent), affiche un emplacement
+// animé « captation à venir ». Pour brancher une vidéo : déposer le fichier dans
+// /public/videos/lab/ et passer src="/videos/lab/xxx.mp4" (+ poster optionnel).
+export interface Props {
+  src?: string | null;
+  poster?: string | null;
+  label: string;          // description accessible de ce que montre la boucle
+  ratio?: string;         // ex. "16 / 9", "4 / 5"
+}
+
+const { src = null, poster = null, label, ratio = '16 / 9' } = Astro.props;
+---
+
+<figure class="lab-loop" style={`--ratio: ${ratio};`}>
+  {src ? (
+    <video
+      class="lab-loop-video"
+      src={src}
+      poster={poster ?? undefined}
+      muted
+      loop
+      playsinline
+      preload="none"
+      aria-label={label}
+      data-lab-loop
+    ></video>
+  ) : (
+    <div class="lab-loop-placeholder" role="img" aria-label={`${label} — captation à venir`}>
+      <span class="sonar" aria-hidden="true"></span>
+      <span class="sonar sonar-2" aria-hidden="true"></span>
+      <span class="lab-loop-tag">Captation à venir</span>
+      <span class="lab-loop-label">{label}</span>
+    </div>
+  )}
+</figure>
+
+<script>
+  // Ne lire les boucles que lorsqu'elles sont visibles (économie de bande passante)
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const videos = document.querySelectorAll<HTMLVideoElement>('video[data-lab-loop]');
+  if (!reduce && videos.length) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting) v.play().catch(() => {});
+        else v.pause();
+      });
+    }, { threshold: 0.25 });
+    videos.forEach((v) => io.observe(v));
+  }
+</script>
+
+<style>
+  .lab-loop {
+    margin: 0;
+    aspect-ratio: var(--ratio);
+    width: 100%;
+    overflow: hidden;
+    background: var(--color-abyss);
+    border: 1px solid rgba(91, 233, 255, 0.12);
+    position: relative;
+  }
+
+  .lab-loop-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .lab-loop-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 1rem;
+    text-align: center;
+    background:
+      radial-gradient(circle at 50% 120%, rgba(91, 233, 255, 0.12), transparent 60%),
+      linear-gradient(180deg, var(--color-abyss), var(--color-night));
+  }
+
+  .sonar {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40%;
+    aspect-ratio: 1;
+    border: 1px solid rgba(91, 233, 255, 0.35);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0;
+    animation: sonar 4s ease-out infinite;
+  }
+
+  .sonar-2 { animation-delay: 2s; }
+
+  @keyframes sonar {
+    0%   { transform: translate(-50%, -50%) scale(0.2); opacity: 0.8; }
+    100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
+  }
+
+  .lab-loop-tag {
+    position: relative;
+    font-family: var(--font-display);
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-cyan);
+  }
+
+  .lab-loop-label {
+    position: relative;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--color-mist);
+    max-width: 28ch;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sonar { animation: none; opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+  }
+</style>
