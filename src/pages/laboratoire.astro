@@ -31,7 +31,8 @@ interface Station {
   poster?: string | null;
   image?: string | null;  // photo affichée tant qu'il n'y a pas de vidéo
   ratio?: string;
-  tint?: boolean;         // false = pas d'étalonnage (captures d'écran déjà aux couleurs du site)
+  tint?: boolean;
+  hideVisual?: boolean;   // true = pas de colonne visuelle (en attendant une captation)         // false = pas d'étalonnage (captures d'écran déjà aux couleurs du site)
   loopLabel: string;
   specs: { label: string; value: string }[];  // la fiche technique, dépliable
 }
@@ -139,6 +140,7 @@ const stations: Station[] = [
     status: 'open',
     video: null,
     loopLabel: 'Atelier Max/MSP',
+    hideVisual: true,
     specs: [
       { label: 'Ateliers', value: 'Max/MSP, lutherie numérique, instruments gestuels' },
       { label: 'Actions culturelles', value: 'Projets de médiation avec les structures et les territoires' },
@@ -215,7 +217,7 @@ const residences = [
   <div class="dive" data-dive>
     {stations.map((s, i) => (
       <section class={`station station-${s.id}`} id={s.id} data-station data-depth={s.depth}>
-        <div class="container station-grid">
+        <div class:list={["container station-grid", { "no-visual": s.hideVisual }]}>
           <div class="station-head reveal">
             <span class="station-depth">{s.depthLabel}</span>
             <span class="eyebrow">{s.eyebrow}</span>
@@ -270,7 +272,7 @@ const residences = [
             )}
           </div>
 
-          <div class="station-visual reveal">
+          {!s.hideVisual && <div class="station-visual reveal">
             {s.id === 'surface' ? (
               <figure class="signal" aria-labelledby="signal-cap">
                 <svg viewBox="0 0 640 340" role="img" aria-labelledby="signal-title signal-desc">
@@ -320,7 +322,7 @@ const residences = [
             ) : (
               <LabLoop src={s.video} poster={s.poster} image={s.image} ratio={s.ratio} tint={s.tint ?? true} label={s.loopLabel} />
             )}
-          </div>
+          </div>}
         </div>
         {i < stations.length - 1 && <div class="station-sep" aria-hidden="true"></div>}
       </section>
@@ -577,6 +579,8 @@ const residences = [
   }
 
   .station:nth-child(even) .station-visual { order: -1; }
+
+  .station-grid.no-visual { grid-template-columns: 1fr; }
 
   .station-depth {
     display: block;
