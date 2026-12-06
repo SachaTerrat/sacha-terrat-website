@@ -6,11 +6,12 @@
 export interface Props {
   src?: string | null;
   poster?: string | null;
+  image?: string | null;  // photo fixe affichée tant qu'il n'y a pas de vidéo
   label: string;          // description accessible de ce que montre la boucle
   ratio?: string;         // ex. "16 / 9", "4 / 5"
 }
 
-const { src = null, poster = null, label, ratio = '16 / 9' } = Astro.props;
+const { src = null, poster = null, image = null, label, ratio = '16 / 9' } = Astro.props;
 ---
 
 <figure class="lab-loop" style={`--ratio: ${ratio};`}>
@@ -26,6 +27,8 @@ const { src = null, poster = null, label, ratio = '16 / 9' } = Astro.props;
       aria-label={label}
       data-lab-loop
     ></video>
+  ) : image ? (
+    <img class="lab-loop-video" src={image} alt={label} loading="lazy" decoding="async" />
   ) : (
     <div class="lab-loop-placeholder" role="img" aria-label={`${label} — captation à venir`}>
       <span class="sonar" aria-hidden="true"></span>

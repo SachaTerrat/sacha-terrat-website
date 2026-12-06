@@ -5,8 +5,8 @@ import LabLoop from '../components/LabLoop.astro';
 // Bandeau « Derrière le son » : renseigner `video` quand les captations seront prêtes
 const behind = [
   { id: 'surface', title: 'Le système live', text: 'Max/MSP orchestre son, vidéo et lumière', video: null, label: 'Le patch Max/MSP en plein concert' },
-  { id: 'berl-interfaces', title: 'Berl’Interfaces', text: 'Un contrôleur custom pour le geste', video: null, label: 'Berl’Interfaces en main' },
-  { id: 'visuels', title: 'Visuels réactifs', text: 'Des images qui écoutent la musique', video: null, label: 'Visuels réactifs en concert' },
+  { id: 'berl-interfaces', title: 'Berl’Interfaces', text: 'Un contrôleur custom pour le geste', video: null, image: '/images/lab/berl-interfaces.jpg', label: 'Berl’Interfaces en main' },
+  { id: 'visuels', title: 'Visuels réactifs', text: 'Des images qui écoutent la musique', video: null, image: '/images/lab/visuels-reactifs.jpg', label: 'Visuels réactifs en concert' },
 ];
 ---
 
@@ -88,7 +88,7 @@ const behind = [
       <div class="behind-grid">
         {behind.map((b) => (
           <a href={`/laboratoire#${b.id}`} class="behind-card reveal">
-            <LabLoop src={b.video} label={b.label} ratio="4 / 3" />
+            <LabLoop src={b.video} image={b.image} label={b.label} ratio="4 / 3" />
             <h3>{b.title}</h3>
             <p>{b.text}</p>
           </a>

@@ -29,6 +29,8 @@ interface Station {
   status: Status;
   video: string | null;
   poster?: string | null;
+  image?: string | null;  // photo affichée tant qu'il n'y a pas de vidéo
+  ratio?: string;
   loopLabel: string;
   specs: { label: string; value: string }[];  // la fiche technique, dépliable
 }
@@ -68,7 +70,9 @@ const stations: Station[] = [
     ],
     status: 'scene',
     video: null,
-    loopLabel: 'Berl’Interfaces en main',
+    image: '/images/lab/berl-interfaces.jpg',
+    ratio: '3 / 4',
+    loopLabel: 'Les contrôleurs Berl’Interfaces imprimés en 3D, posés sur une table',
     specs: [
       { label: 'Type', value: 'Contrôleur gestuel custom' },
       { label: 'Fabrication', value: 'Impression 3D' },
@@ -90,7 +94,9 @@ const stations: Station[] = [
     ],
     status: 'scene',
     video: null,
-    loopLabel: 'Visuels réactifs en concert',
+    image: '/images/lab/visuels-reactifs.jpg',
+    ratio: '3 / 4',
+    loopLabel: 'Visuels réactifs projetés sur les écrans LED pendant un concert',
     specs: [
       { label: 'Rendu', value: 'Temps réel' },
       { label: 'Réactivité', value: 'Audio-réactif' },
@@ -109,7 +115,9 @@ const stations: Station[] = [
     ],
     status: 'soon',
     video: null,
-    loopLabel: 'Abysses',
+    image: '/images/lab/abysses-atoll.jpg',
+    ratio: '1180 / 740',
+    loopLabel: 'Interface d’un plugin de la suite Abysses : spatialisation 3D de seize sources',
     specs: [
       { label: 'Nature', value: 'Suite de plugins audio' },
       { label: 'Origine', value: 'Outils de création et de scène d’Exomorph' },
@@ -308,7 +316,7 @@ const residences = [
                 <figcaption id="signal-cap">Le signal, de la main à la salle</figcaption>
               </figure>
             ) : (
-              <LabLoop src={s.video} poster={s.poster} label={s.loopLabel} />
+              <LabLoop src={s.video} poster={s.poster} image={s.image} ratio={s.ratio} label={s.loopLabel} />
             )}
           </div>
         </div>
