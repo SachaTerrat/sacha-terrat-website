@@ -42,7 +42,7 @@ const stations: Station[] = [
     title: 'Le chef d’orchestre',
     poem: 'À la surface, tout se répond : la voix tire un fil, et la lumière suit.',
     text: [
-      'Sur scène, un patch Max/MSP tient la barre. Il déroule la setlist, reçoit le geste des manettes, envoie le son dans l’espace et commande vidéo et lumière : un seul organisme, où tout réagit à tout.',
+      'Sur scène, un patch Max/MSP tient la barre. Il déroule la setlist, reçoit le geste de Berl’Interfaces, envoie le son dans l’espace et commande vidéo et lumière : un seul organisme, où tout réagit à tout.',
       'Le même système porte la spatialisation sonore développée depuis 2021 (Exomorph immersif, Sieste Musicale Immersive) et les paysages sonores captés en Nouvelle-Calédonie.',
     ],
     status: 'scene',
@@ -51,7 +51,7 @@ const stations: Station[] = [
     specs: [
       { label: 'Cœur', value: 'Max/MSP : setlist, routage, synchronisation' },
       { label: 'Protocoles', value: 'OSC vers les visuels et les contrôleurs' },
-      { label: 'Synchronisés', value: 'Son, vidéo, lumière, manettes' },
+      { label: 'Synchronisés', value: 'Son, vidéo, lumière, Berl’Interfaces' },
       { label: 'Spatialisation', value: 'Objets SPAT, 4 à 8 points de diffusion' },
     ],
   },
@@ -59,41 +59,42 @@ const stations: Station[] = [
     id: 'berl-interfaces',
     depth: 200,
     depthLabel: '−200 m',
-    eyebrow: 'Berl’Interfaces',
+    eyebrow: 'Berl’Interfaces · contrôleur custom',
     title: 'Instruments pour le geste',
     poem: 'Là où la lumière faiblit, la main apprend à nager.',
     text: [
-      'Des contrôleurs gestuels imprimés en 3D, nés pour la scène : on les incline, on les fait tourner, et le corps devient l’archet. Ils prolongent les instruments d’Exomorph, dont la pagaie Joy-Con.',
+      'Berl’Interfaces, c’est le contrôleur que Sacha a conçu pour la scène : imprimé en 3D, il capte l’inclinaison et la rotation de la main, et le corps devient l’archet.',
+      'Parmi ses gestes, un sablier granulaire : on retourne le contrôleur, on le penche, et le son s’écoule en grains, plus ou moins vite selon le mouvement.',
     ],
     status: 'scene',
     video: null,
     loopLabel: 'Berl’Interfaces en main',
     specs: [
+      { label: 'Type', value: 'Contrôleur gestuel custom' },
       { label: 'Fabrication', value: 'Impression 3D' },
       { label: 'Capteurs', value: 'Accéléromètre, gyroscope' },
       { label: 'Électronique', value: 'ESP32' },
       { label: 'Liaison', value: 'OSC vers Max/MSP' },
-      { label: 'Famille', value: 'Instruments d’Exomorph, pagaie Joy-Con' },
+      { label: 'Geste phare', value: 'Sablier granulaire piloté par le mouvement' },
     ],
   },
   {
-    id: 'univers-3d',
+    id: 'visuels',
     depth: 1000,
     depthLabel: '−1 000 m',
-    eyebrow: 'Univers 3D',
-    title: 'Paysages qui écoutent',
+    eyebrow: 'Visuels réactifs',
+    title: 'Images qui écoutent',
     poem: 'Dans la nuit sans fond, des formes s’allument au rythme de la voix.',
     text: [
-      'Des scènes 3D temps réel, construites dans Godot, qui respirent avec la musique et se laissent piloter depuis le live : la liane de jade, Oumuamua, la marionnette.',
+      'Des visuels temps réel qui respirent avec la musique : ils réagissent au son et se laissent piloter depuis le live, pour que l’image joue avec le groupe.',
     ],
     status: 'scene',
     video: null,
-    loopLabel: 'La liane de jade, scène Godot audio-réactive',
+    loopLabel: 'Visuels réactifs en concert',
     specs: [
-      { label: 'Moteur', value: 'Godot' },
-      { label: 'Réactivité', value: 'Audio-réactif, temps réel' },
+      { label: 'Rendu', value: 'Temps réel' },
+      { label: 'Réactivité', value: 'Audio-réactif' },
       { label: 'Pilotage', value: 'OSC depuis Max/MSP pendant le live' },
-      { label: 'Scènes', value: 'La liane de jade, Oumuamua, la marionnette' },
     ],
   },
   {
@@ -120,16 +121,17 @@ const stations: Station[] = [
     depth: 0,
     depthLabel: 'Remontée',
     eyebrow: 'Transmission',
-    title: 'Ateliers & production',
+    title: 'Ateliers, actions culturelles & production',
     poem: 'Remonter, et rapporter ce qu’on a trouvé au fond.',
     text: [
-      'Ateliers Max/MSP, construction d’instruments, accompagnement en production : Sacha transmet ses outils à des publics variés, en milieu scolaire, en structure culturelle ou en soin.',
+      'Ateliers Max/MSP, actions culturelles, accompagnement en production : Sacha transmet ses outils à des publics variés, en milieu scolaire, en structure culturelle ou en soin.',
     ],
     status: 'open',
     video: null,
     loopLabel: 'Atelier Max/MSP',
     specs: [
       { label: 'Ateliers', value: 'Max/MSP, lutherie numérique, instruments gestuels' },
+      { label: 'Actions culturelles', value: 'Projets de médiation avec les structures et les territoires' },
       { label: 'Publics', value: 'Jeune public, adultes, structures de soin' },
       { label: 'Production', value: 'Accompagnement artistique et technique' },
     ],
@@ -163,7 +165,7 @@ const residences = [
 
 <Base
   title="Laboratoire — Sacha TERRAT"
-  description="Le laboratoire de Sacha TERRAT : un système live Max/MSP, des contrôleurs gestuels imprimés en 3D, des univers 3D temps réel sous Godot, la suite de plugins Abysses et des ateliers Max/MSP."
+  description="Le laboratoire de Sacha TERRAT : un système live Max/MSP, Berl’Interfaces, un contrôleur gestuel custom, des visuels réactifs temps réel, la suite de plugins Abysses, des ateliers et actions culturelles."
 >
   <!-- Voile qui s'assombrit avec la profondeur -->
   <div class="abyss-veil" aria-hidden="true"></div>
@@ -264,8 +266,8 @@ const residences = [
                 <svg viewBox="0 0 640 340" role="img" aria-labelledby="signal-title signal-desc">
                   <title id="signal-title">Schéma du signal en live</title>
                   <desc id="signal-desc">
-                    Trois entrées (setlist, Berl’Interfaces et manettes, voix et instruments) arrivent dans Max/MSP,
-                    qui pilote trois sorties : le son spatialisé, les visuels Godot et la lumière.
+                    Trois entrées (setlist, contrôleur Berl’Interfaces, voix et instruments) arrivent dans Max/MSP,
+                    qui pilote trois sorties : le son spatialisé, les visuels réactifs et la lumière.
                   </desc>
                   <defs>
                     <radialGradient id="core" cx="50%" cy="50%" r="50%">
@@ -276,12 +278,12 @@ const residences = [
 
                   <!-- Liens entrées → Max -->
                   <g class="wires">
-                    <path class="wire" d="M150 60 C 230 60, 240 170, 300 170" />
-                    <path class="wire wire-osc" d="M150 170 L 300 170" />
-                    <path class="wire" d="M150 280 C 230 280, 240 170, 300 170" />
-                    <path class="wire" d="M340 170 C 400 170, 410 60, 490 60" />
-                    <path class="wire wire-osc" d="M340 170 L 490 170" />
-                    <path class="wire" d="M340 170 C 400 170, 410 280, 490 280" />
+                    <path class="wire" d="M160 60 C 230 60, 240 170, 300 170" />
+                    <path class="wire wire-osc" d="M160 170 L 300 170" />
+                    <path class="wire" d="M160 280 C 230 280, 240 170, 300 170" />
+                    <path class="wire" d="M340 170 C 400 170, 410 60, 480 60" />
+                    <path class="wire wire-osc" d="M340 170 L 480 170" />
+                    <path class="wire" d="M340 170 C 400 170, 410 280, 480 280" />
                   </g>
 
                   <text class="wire-label" x="225" y="160">OSC</text>
@@ -294,14 +296,14 @@ const residences = [
                   <text class="node-core-sub" x="320" y="183">/MSP</text>
 
                   <!-- Entrées -->
-                  <g class="node node-in"><rect x="10" y="40" width="140" height="40" rx="2" /><text x="80" y="65">Setlist</text></g>
-                  <g class="node node-in"><rect x="10" y="150" width="140" height="40" rx="2" /><text x="80" y="175">Manettes</text></g>
-                  <g class="node node-in"><rect x="10" y="260" width="140" height="40" rx="2" /><text x="80" y="285">Voix · instr.</text></g>
+                  <g class="node node-in"><rect x="0" y="40" width="160" height="40" rx="2" /><text x="80" y="65">Setlist</text></g>
+                  <g class="node node-in"><rect x="0" y="150" width="160" height="40" rx="2" /><text x="80" y="175">Berl’Interfaces</text></g>
+                  <g class="node node-in"><rect x="0" y="260" width="160" height="40" rx="2" /><text x="80" y="285">Voix · instr.</text></g>
 
                   <!-- Sorties -->
-                  <g class="node node-out"><rect x="490" y="40" width="140" height="40" rx="2" /><text x="560" y="65">Son · SPAT</text></g>
-                  <g class="node node-out"><rect x="490" y="150" width="140" height="40" rx="2" /><text x="560" y="175">Visuels Godot</text></g>
-                  <g class="node node-out"><rect x="490" y="260" width="140" height="40" rx="2" /><text x="560" y="285">Lumière</text></g>
+                  <g class="node node-out"><rect x="480" y="40" width="160" height="40" rx="2" /><text x="560" y="65">Son · SPAT</text></g>
+                  <g class="node node-out"><rect x="480" y="150" width="160" height="40" rx="2" /><text x="560" y="175">Visuels réactifs</text></g>
+                  <g class="node node-out"><rect x="480" y="260" width="160" height="40" rx="2" /><text x="560" y="285">Lumière</text></g>
                 </svg>
                 <figcaption id="signal-cap">Le signal, de la main à la salle</figcaption>
               </figure>
@@ -731,7 +733,7 @@ const residences = [
 
   .node text {
     font-family: var(--font-display);
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 0.05em;
     fill: var(--color-pearl);
     text-anchor: middle;
