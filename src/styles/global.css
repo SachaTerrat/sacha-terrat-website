@@ -237,3 +237,6 @@ a:hover {
   background: var(--color-coral);
   color: var(--color-night);
 }
+
+/* L'attribut hidden doit toujours l'emporter (sinon un display: grid/flex l'écrase) */
+[hidden] { display: none !important; }

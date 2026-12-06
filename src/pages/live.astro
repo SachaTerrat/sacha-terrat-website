@@ -5,7 +5,10 @@ import Base from '../layouts/Base.astro';
 // 📅 AGENDA — alimente par Supabase (table "concerts")
 //    Genere le 2026-09-06 14:14 (Europe/Paris)
 //    Pour ajouter une date : Supabase > Table Editor > concerts,
-//    puis is_published = true. Le site se reconstruit tout seul.
+//    puis is_published = true.
+//    ⚠️ Le site ne voit la nouvelle date qu'après un nouveau build Netlify :
+//    - automatiquement chaque nuit (.github/workflows/rebuild-nocturne.yml)
+//    - ou tout de suite via Netlify > Deploys > Trigger deploy.
 // ═══════════════════════════════════════════════════════════
 
 const { PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_ANON_KEY } = import.meta.env;
@@ -45,8 +48,13 @@ const allDates = lignes.map((c) => ({
 }));
 
 // Logique automatique passé / futur
+// ⚠️ Le site est statique : ce tri est fait AU MOMENT DU BUILD.
+// Il sert de valeur par défaut (et pour le SEO). Un petit script en bas de page
+// refait le tri dans le navigateur avec la date du jour du visiteur,
+// pour qu'une date passée ne reste jamais affichée dans "Prochaines dates".
 const today = new Date();
 today.setHours(0, 0, 0, 0);
+const isPastAtBuild = (d) => new Date(d.date) < today;
 
 const upcomingDates = allDates
   .filter(d => new Date(d.date) >= today)
@@ -55,6 +63,10 @@ const upcomingDates = allDates
 const pastDates = allDates
   .filter(d => new Date(d.date) < today)
   .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+// Listes complètes, chacune triée dans son sens : le navigateur masque/affiche
+const allAsc = [...allDates].sort((a, b) => a.date.localeCompare(b.date));
+const allDesc = [...allDates].sort((a, b) => b.date.localeCompare(a.date));
 
 // Schema.org Event pour le SEO Google
 const eventsSchema = upcomingDates.map(d => ({
@@ -118,10 +130,9 @@ const eventsSchema = upcomingDates.map(d => ({
         <h2>Prochaines dates</h2>
       </div>
 
-      {upcomingDates.length > 0 ? (
-        <div class="agenda-list">
-          {upcomingDates.map(d => (
-            <article class="agenda-item reveal">
+      <div class="agenda-list" data-agenda="upcoming">
+          {allAsc.map(d => (
+            <article class="agenda-item reveal" data-date={d.date} hidden={isPastAtBuild(d)}>
               <div class="agenda-date">
                 <span class="date-display">{d.dateDisplay}</span>
                 {d.time && <span class="date-time">{d.time}</span>}
@@ -145,15 +156,13 @@ const eventsSchema = upcomingDates.map(d => ({
               </div>
             </article>
           ))}
-        </div>
-      ) : (
-        <div class="upcoming reveal">
-          <p class="lead">
-            Tournée en cours de construction.<br/>
-            <a href="/booking">Programmateur·ices : voir le press kit →</a>
-          </p>
-        </div>
-      )}
+      </div>
+      <div class="upcoming reveal" data-agenda="empty" hidden={upcomingDates.length > 0}>
+        <p class="lead">
+          Tournée en cours de construction.<br/>
+          <a href="/booking">Programmateur·ices : voir le press kit →</a>
+        </p>
+      </div>
     </div>
   </section>
 
@@ -245,16 +254,16 @@ const eventsSchema = upcomingDates.map(d => ({
   </section>
 
   <!-- ═══ DATES MARQUANTES (passées) ═══ -->
-  {pastDates.length > 0 && (
-    <section class="section">
+  {allDates.length > 0 && (
+    <section class="section" data-agenda="past-section" hidden={pastDates.length === 0}>
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Sélection</span>
           <h2>Dates marquantes</h2>
         </div>
         <ul class="dates-list">
-          {pastDates.map(d => (
-            <li class="reveal">
+          {allDesc.map(d => (
+            <li class="reveal" data-date={d.date} hidden={!isPastAtBuild(d)}>
               <span class="date-year">{d.dateDisplay}</span>
               <div class="date-content">
                 <span class="date-event">{d.venue}</span>
@@ -317,6 +326,28 @@ const eventsSchema = upcomingDates.map(d => ({
       </div>
     </div>
   </section>
+  <!-- Tri passé / à venir avec la date du jour du visiteur (le build peut dater de plusieurs semaines) -->
+  <script is:inline>
+    (function () {
+      var t = new Date();
+      var today = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+      var upcoming = 0, past = 0;
+      document.querySelectorAll('[data-agenda="upcoming"] [data-date]').forEach(function (el) {
+        var isPast = el.dataset.date < today;
+        el.hidden = isPast;
+        if (!isPast) upcoming++;
+      });
+      document.querySelectorAll('[data-agenda="past-section"] [data-date]').forEach(function (el) {
+        var isPast = el.dataset.date < today;
+        el.hidden = !isPast;
+        if (isPast) past++;
+      });
+      var empty = document.querySelector('[data-agenda="empty"]');
+      if (empty) empty.hidden = upcoming > 0;
+      var pastSection = document.querySelector('[data-agenda="past-section"]');
+      if (pastSection) pastSection.hidden = past === 0;
+    })();
+  </script>
 </Base>
 
 <style>
