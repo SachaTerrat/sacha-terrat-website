@@ -31,6 +31,7 @@ interface Station {
   poster?: string | null;
   image?: string | null;  // photo affichée tant qu'il n'y a pas de vidéo
   ratio?: string;
+  tint?: boolean;         // false = pas d'étalonnage (captures d'écran déjà aux couleurs du site)
   loopLabel: string;
   specs: { label: string; value: string }[];  // la fiche technique, dépliable
 }
@@ -116,6 +117,7 @@ const stations: Station[] = [
     status: 'soon',
     video: null,
     image: '/images/lab/abysses-atoll.jpg',
+    tint: false,
     ratio: '1180 / 740',
     loopLabel: 'Interface d’un plugin de la suite Abysses : spatialisation 3D de seize sources',
     specs: [
@@ -316,7 +318,7 @@ const residences = [
                 <figcaption id="signal-cap">Le signal, de la main à la salle</figcaption>
               </figure>
             ) : (
-              <LabLoop src={s.video} poster={s.poster} image={s.image} ratio={s.ratio} label={s.loopLabel} />
+              <LabLoop src={s.video} poster={s.poster} image={s.image} ratio={s.ratio} tint={s.tint ?? true} label={s.loopLabel} />
             )}
           </div>
         </div>
