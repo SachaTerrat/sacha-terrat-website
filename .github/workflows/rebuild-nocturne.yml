@@ -1,0 +1,25 @@
+# Reconstruit le site chaque nuit pour récupérer les nouveaux concerts Supabase.
+# Prérequis (une seule fois) :
+#   1. Netlify > Site configuration > Build & deploy > Build hooks > "Add build hook"
+#   2. GitHub > Settings > Secrets and variables > Actions > New secret
+#      Nom : NETLIFY_BUILD_HOOK   Valeur : l'URL du hook créé à l'étape 1
+name: Rebuild nocturne
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # 03h17 UTC ≈ 4h17 à Paris
+  workflow_dispatch:        # bouton "Run workflow" pour lancer à la main
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Déclencher le build Netlify
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "Secret NETLIFY_BUILD_HOOK absent : rien à faire."
+            exit 0
+          fi
+          curl -fsS -X POST -d '{}' "$HOOK"
