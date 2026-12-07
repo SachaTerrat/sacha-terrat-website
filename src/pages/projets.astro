@@ -68,12 +68,20 @@ const ateliers = [
     format: "Projets à l'année ou sur durée limitée, avec restitution",
     description: "Le corps avant les mots. Les ateliers en maternelle partent du geste, du son, du souffle — tout ce que les enfants savent faire avant même de savoir le nommer. Une pédagogie de la sensorialité qui ouvre les oreilles, libère les corps et construit, doucement, le goût de l'art.",
   },
+  {
+    icon: "🐚",
+    title: "Crèches",
+    subtitle: "Éveil musical",
+    public: "Tout-petits de 0 à 3 ans, avec les professionnel·les qui les accompagnent",
+    format: "Séances régulières en matinée, en groupes adaptés aux âges",
+    description: "Les toutes premières écoutes. Une voix, une vibration, un silence, et la pièce entière tend l'oreille. Chaque séance avance au rythme des tout-petits : écouter, toucher, babiller, se balancer, ou simplement regarder. Les adultes y prennent part, et le déroulé se construit avec l'équipe de la crèche.",
+  },
 ];
 ---
 
 <Base
   title="Projets — Sacha TERRAT"
-  description="Sacha TERRAT : spectacles jeune public (Les P'tites Explorations Sonores, Sieste Immersive), collaborations artistiques (Nevimbumbao, Cie LAPS), ateliers de médiation en école et hôpital."
+  description="Sacha TERRAT : spectacles jeune public (Les P'tites Explorations Sonores, Sieste Immersive), collaborations artistiques (Nevimbumbao, Cie LAPS), ateliers de médiation en crèche, école et hôpital."
 >
   <!-- HERO -->
   <section class="page-hero">
@@ -888,7 +896,7 @@ const ateliers = [
 
   .ateliers-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-md);
     margin-bottom: var(--space-lg);
   }
@@ -963,6 +971,10 @@ const ateliers = [
 
   @media (max-width: 768px) {
     .project-intro {
+      grid-template-columns: 1fr;
+    }
+
+    .ateliers-grid {
       grid-template-columns: 1fr;
     }
 
