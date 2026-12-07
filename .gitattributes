@@ -1,0 +1,3 @@
+# Fins de ligne identiques partout (LF), y compris sous Windows.
+# Git détecte seul les fichiers binaires (images, PDF, zip, vidéos).
+* text=auto eol=lf
