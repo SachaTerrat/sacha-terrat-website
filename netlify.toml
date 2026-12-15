@@ -4,3 +4,22 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Anciens noms du presskit (liens déjà envoyés)
+[[redirects]]
+  from = "/presskit/SachaTERRAT_EXOMORPH_EPK.pdf"
+  to = "/presskit/SachaTERRAT_EXOMORPH_EPK_FR.pdf"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/presskit/SachaTERRAT_EXOMORPH_TechRider.pdf"
+  to = "/presskit/SachaTERRAT_EXOMORPH_TechRider_Duo_EN.pdf"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/presskit/SachaTERRAT_SOLO_FICHE_TECH_fr.pdf"
+  to = "/presskit/SachaTERRAT_EXOMORPH_FicheTechnique_Solo_FR.pdf"
+  status = 301
+  force = true

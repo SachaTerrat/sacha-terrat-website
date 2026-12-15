@@ -20,29 +20,22 @@ import Base from '../layouts/Base.astro';
   <!-- TÉLÉCHARGEMENTS -->
   <section class="section">
     <div class="container">
+      <h3 class="downloads-group-title eyebrow reveal">Dossier de presse</h3>
       <div class="downloads-grid">
-        <a href="/presskit/SachaTERRAT_EXOMORPH_EPK.pdf" download class="download-card download-primary reveal">
+        <a href="/presskit/SachaTERRAT_EXOMORPH_EPK_FR.pdf" download class="download-card download-primary reveal">
           <div class="download-icon">↓</div>
           <div class="download-info">
             <span class="download-type">PDF · 5 pages · FR</span>
             <h3>EPK Exomorph</h3>
-            <p>Bio, presse, photos, liens</p>
+            <p>Bio, presse, photos, liens · en français</p>
           </div>
         </a>
-        <a href="/presskit/SachaTERRAT_SOLO_FICHE_TECH_fr.pdf" download class="download-card reveal">
+        <a href="/presskit/SachaTERRAT_EXOMORPH_EPK_EN.pdf" download class="download-card reveal">
           <div class="download-icon">↓</div>
           <div class="download-info">
-            <span class="download-type">PDF · Format solo · FR</span>
-            <h3>Fiche technique EXOMORPH</h3>
-            <p>Solo · électro autonome</p>
-          </div>
-        </a>
-        <a href="/presskit/SachaTERRAT_EXOMORPH_TechRider.pdf" download class="download-card reveal">
-          <div class="download-icon">↓</div>
-          <div class="download-info">
-            <span class="download-type">PDF · Format duo · EN</span>
-            <h3>Tech rider EXOMORPH</h3>
-            <p>Duo with drums · in English</p>
+            <span class="download-type">PDF · 5 pages · EN</span>
+            <h3>EPK Exomorph</h3>
+            <p>Bio, press, photos, links · in English</p>
           </div>
         </a>
         <a href="/presskit/SachaTERRAT_PRESS_PHOTOS.zip" download class="download-card reveal">
@@ -51,6 +44,42 @@ import Base from '../layouts/Base.astro';
             <span class="download-type">ZIP · Photos HD</span>
             <h3>Photos presse</h3>
             <p>Crédits : Renata Sanz Fuganti · Vojta Janyska · Linda Kurtovitch</p>
+          </div>
+        </a>
+      </div>
+
+      <h3 class="downloads-group-title eyebrow reveal">Fiches techniques</h3>
+      <div class="downloads-grid">
+        <a href="/presskit/SachaTERRAT_EXOMORPH_FicheTechnique_Solo_FR.pdf" download class="download-card reveal">
+          <div class="download-icon">↓</div>
+          <div class="download-info">
+            <span class="download-type">PDF · Format solo · FR</span>
+            <h3>Fiche technique solo</h3>
+            <p>Solo · électro autonome</p>
+          </div>
+        </a>
+        <a href="/presskit/SachaTERRAT_EXOMORPH_FicheTechnique_Duo_FR.pdf" download class="download-card reveal">
+          <div class="download-icon">↓</div>
+          <div class="download-info">
+            <span class="download-type">PDF · Format duo · FR</span>
+            <h3>Fiche technique duo</h3>
+            <p>Duo avec batterie</p>
+          </div>
+        </a>
+        <a href="/presskit/SachaTERRAT_EXOMORPH_TechRider_Solo_EN.pdf" download class="download-card reveal">
+          <div class="download-icon">↓</div>
+          <div class="download-info">
+            <span class="download-type">PDF · Solo format · EN</span>
+            <h3>Tech rider solo</h3>
+            <p>Solo · standalone electronics · in English</p>
+          </div>
+        </a>
+        <a href="/presskit/SachaTERRAT_EXOMORPH_TechRider_Duo_EN.pdf" download class="download-card reveal">
+          <div class="download-icon">↓</div>
+          <div class="download-info">
+            <span class="download-type">PDF · Duo format · EN</span>
+            <h3>Tech rider duo</h3>
+            <p>Duo with drums · in English</p>
           </div>
         </a>
       </div>
@@ -241,6 +270,15 @@ import Base from '../layouts/Base.astro';
   }
 
   /* DOWNLOADS */
+  .downloads-group-title {
+    display: block;
+    margin: 0 0 1rem;
+  }
+
+  .downloads-grid + .downloads-group-title {
+    margin-top: 2.5rem;
+  }
+
   .downloads-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
